@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Layne Chester Magarro | Basic Programming User</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #00A8E8; /* Bright Cyan/Light Blue for main accent */
+            --accent-color: #005A9C; /* Medium Blue for highlights */
+            --dark-bg: #00204A; /* Deep Navy Blue for background */
+            --secondary-bg: #EAF4F4; /* Very Light Blue/Off-White for sections */
+            --light-bg: #ffffff; /* White background */
+            --text-dark: #00204A; /* Dark Text Color */
+            --text-light: #ffffff; /* Light Text Color */
+            --secondary-text: #5f748c; /* Muted Gray-Blue secondary text */
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--secondary-bg); 
+            color: var(--text-dark); 
+        }
+        .section-padding {
+            padding-top: 6rem;
+            padding-bottom: 6rem;
+        }
+        .card {
+            border-radius: 1.25rem;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            border: none; 
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+        }
+        .card-hover:hover {
+            transform: translateY(-0.5rem);
+            box-shadow: 0 1rem 3rem rgba(0, 32, 74, 0.15) !important; /* Navy shadow */
+        }
+        .profile-photo {
+            width: 14rem;
+            height: 14rem;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 0.5rem solid var(--light-bg); 
+            box-shadow: 0 0 20px rgba(0, 168, 232, 0.5); /* Cyan outer glow */
+            z-index: 10;
+        }
+        .photo-container {
+            position: relative;
+            width: 14rem;
+            height: 14rem;
+            z-index: 10;
+        }
+        .photo-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--primary-color); 
+            border-radius: 50%;
+            transform: scale(1.15); 
+            z-index: -1;
+            opacity: 0.5;
+            filter: blur(15px); 
+        }
+        /* Navbar */
+        .bg-dark-custom {
+            background-color: var(--dark-bg) !important;
+            border-bottom: 1px solid var(--accent-color);
+        }
+        .navbar-dark .navbar-nav .nav-link, .navbar-brand {
+            color: var(--text-light) !important;
+            font-weight: 500;
+        }
+        .navbar-dark .navbar-toggler-icon {
+            filter: invert(1);
+        }
+        /* Hero */
+        .hero-bg {
+            background-color: var(--light-bg);
+        }
+        .hero-headline-accent {
+            color: var(--primary-color); 
+        }
+        /* General Colors & Buttons */
+        .badge-soft-skill {
+            background-color: var(--accent-color) !important;
+            color: var(--text-light) !important;
+        }
+        .btn-primary {
+            background-color: var(--primary-color) !important;
+            border-color: var(--primary-color) !important;
+        }
+        .btn-outline-info {
+            color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        .text-dark-custom {
+            color: var(--text-dark) !important; 
+        }
+        .text-secondary-custom {
+            color: var(--secondary-text) !important; 
+        }
+        .text-primary-custom {
+            color: var(--primary-color) !important;
+        }
+        /* Skill Badge Colors (New) */
+        .skill-competent {
+            background-color: var(--primary-color)!important; 
+            color: white!important;
+        }
+        .skill-developing {
+            background-color: #fca311!important; /* Orange/Gold */
+            color: #333!important;
+        }
+        .skill-familiar {
+            background-color: var(--accent-color)!important; 
+            color: white!important;
+        }
+        /* Academic Logbook Styling */
+        .list-group-item:nth-child(even) {
+            background-color: var(--secondary-bg);
+        }
+        .list-group-item-action:hover {
+            background-color: #d1e4f4 !important; /* Light hover effect */
+        }
+        /* Learning Path Redesign */
+        .roadmap-list .list-group-item {
+            border-left: 4px solid var(--primary-color);
+            margin-bottom: 10px;
+            border-radius: 0.5rem;
+        }
+        .roadmap-item-icon {
+            color: var(--primary-color);
+            font-size: 1.25rem;
+            margin-right: 10px;
+        }
+        /* Contact Section Styling */
+        .contact-info-block {
+            background-color: var(--dark-bg);
+            border-radius: 1.25rem;
+            color: var(--text-light);
+            padding: 3rem;
+            height: 100%;
+        }
+        .contact-icon {
+            color: var(--primary-color);
+            font-size: 1.75rem;
+        }
+        .form-control {
+            border-radius: 0.75rem; /* Smoother form fields */
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark-custom sticky-top shadow-lg" aria-label="Main Navigation">
+        <div class="container">
+            <a class="navbar-brand fw-bolder fs-4" href="#">Layne C. Magarro <span class="badge bg-secondary ms-2">Basic User</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#skills"><i class="fas fa-microchip me-1"></i> Fundamentals</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#projects"><i class="fas fa-book-open me-1"></i> Logbook</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#learning"><i class="fas fa-rocket me-1"></i> Roadmap</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-outline-info ms-lg-3 rounded-pill fw-bold" href="#contact">
+                            <i class="fas fa-paper-plane me-1"></i> Academic Inquiry
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <main>
+        <header class="hero-bg border-bottom py-5">
+            <div class="container pt-5 pb-5">
+                <div class="d-flex flex-column flex-lg-row align-items-lg-center">
+
+                    <div class="photo-container mb-4 mb-lg-0 me-lg-5">
+                        
+                        <img src="https://lh3.googleusercontent.com/a-/ALV-UjXwlV56o7Rx1bftekwKW8jbCZ-ttHBTcTSF8s1cXkMNWNer1iA=s240-p-k-rw-no" alt="Layne Chester Magarro Programming Student Profile Photo" class="profile-photo shadow-lg">
+                    </div>
+
+                    <div>
+                        <h1 class="display-4 fw-light text-dark-custom mb-2">
+                            Hello, I'm <span class="hero-headline-accent fw-bolder">Layne Chester</span>
+                        </h1>
+                        <h2 class="display-6 fw-bolder text-dark-custom mb-4">
+                            Foundational **Problem Solver** & <br class="d-none d-lg-inline">Front-End Development Starter
+                        </h2>
+
+                        <p class="lead text-secondary-custom mb-4 fs-6">
+                            An eager student with **basic proficiency** in programming logic, specializing in fundamental web technologies and introductory Python. Driven to solidify knowledge and contribute to early-stage development projects.
+                        </p>
+                        
+                        <div class="d-flex gap-4 fs-4 mb-5">
+                            <a href="#" class="text-secondary-custom"><i class="fab fa-linkedin"></i></a>
+                            <a href="#" class="text-secondary-custom"><i class="fab fa-github"></i></a>
+                            <a href="#" class="text-secondary-custom"><i class="fas fa-file-alt"></i></a>
+                        </div>
+                        
+                        <a href="#skills" class="btn btn-primary btn-lg rounded-pill shadow-lg px-5 fw-bold">View Skillset <i class="fas fa-arrow-down ms-2"></i></a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <section id="skills" class="section-padding" aria-labelledby="skills-heading">
+            <div class="container">
+                <h2 id="skills-heading" class="text-center mb-5 fw-bold text-dark-custom"><i class="fas fa-code me-2 text-primary-custom"></i> Core Programming Fundamentals</h2>
+                
+                <div class="row justify-content-center">
+                    <div class="col-lg-10">
+                        
+                        <h4 class="mb-4 text-dark-custom border-bottom pb-2"><i class="fas fa-laptop-code me-2 text-primary-custom"></i> Languages & Tools (Basic Level)</h4>
+
+                        <div class="row row-cols-1 row-cols-md-3 g-4 mb-5">
+                            
+                            <div class="col">
+                                <div class="card h-100 shadow-sm card-hover border-start border-4" style="border-left-color: var(--primary-color) !important;">
+                                    <div class="card-body">
+                                        <h5 class="card-title fw-bold text-primary-custom mb-2"><i class="fab fa-html5 me-2"></i> HTML5 & CSS3</h5>
+                                        <p class="card-text small text-secondary-custom mb-1">
+                                            Fundamental knowledge of semantic markup, box model, and basic styling.
+                                        </p>
+                                        <span class="badge skill-competent fw-bold px-3 py-2">
+                                            <i class="fas fa-star me-1"></i> Competent
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col">
+                                <div class="card h-100 shadow-sm card-hover border-start border-4" style="border-left-color: var(--primary-color) !important;">
+                                    <div class="card-body">
+                                        <h5 class="card-title fw-bold text-primary-custom mb-2"><i class="fab fa-python me-2"></i> Introductory Python</h5>
+                                        <p class="card-text small text-secondary-custom mb-1">
+                                            Strong understanding of syntax, variables, loops, and conditional logic.
+                                        </p>
+                                        <span class="badge skill-developing fw-bold px-3 py-2">
+                                            <i class="fas fa-code-branch me-1"></i> Developing
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col">
+                                <div class="card h-100 shadow-sm card-hover border-start border-4" style="border-left-color: var(--primary-color) !important;">
+                                    <div class="card-body">
+                                        <h5 class="card-title fw-bold text-primary-custom mb-2"><i class="fas fa-database me-2"></i> Data Structures & Logic</h5>
+                                        <p class="card-text small text-secondary-custom mb-1">
+                                            Familiarity with lists, dictionaries, and basic input/output operations.
+                                        </p>
+                                        <span class="badge skill-familiar fw-bold px-3 py-2">
+                                            <i class="fas fa-cube me-1"></i> Familiar
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h4 class="mt-5 mb-4 text-dark-custom border-bottom pb-2"><i class="fas fa-puzzle-piece me-2 text-primary-custom"></i> Soft Skills & Logic</h4>
+
+                        <div class="d-flex flex-wrap gap-2 mb-4">
+                            <span class="badge badge-soft-skill rounded-pill p-3 shadow-sm fs-6"><i class="fas fa-brain me-2"></i> **Algorithmic Thinking**</span>
+                            <span class="badge badge-soft-skill rounded-pill p-3 shadow-sm fs-6"><i class="fas fa-lightbulb me-2"></i> **Eager to Learn**</span>
+                            <span class="badge badge-soft-skill rounded-pill p-3 shadow-sm fs-6"><i class="fas fa-users-class me-2"></i> Team Collaboration</span>
+                            <span class="badge badge-soft-skill rounded-pill p-3 shadow-sm fs-6"><i class="fas fa-search me-2"></i> Basic Debugging</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr>
+
+        <section id="projects" class="section-padding bg-secondary-bg" aria-labelledby="projects-heading">
+            <div class="container">
+                <h2 id="projects-heading" class="text-center mb-5 fw-bold text-dark-custom">
+                    <i class="fas fa-file-invoice text-primary-custom me-2"></i> Academic Logbook: Key Projects & Deliverables
+                </h2>
+                
+                <div class="row justify-content-center">
+                    <div class="col-lg-10">
+                        <div class="list-group shadow-lg rounded-4 overflow-hidden">
+                            
+                            <div class="list-group-item list-group-item-action py-4 px-4 card-hover">
+                                <div class="d-flex w-100 justify-content-between">
+                                    <h5 class="mb-1 fw-bold text-primary-custom">
+                                        <i class="fas fa-desktop me-2"></i> Project 1: Responsive Web Portfolio Development
+                                    </h5>
+                                    <small class="text-muted fw-bold">Q1 2025</small>
+                                </div>
+                                <p class="mb-1 text-secondary-custom small">
+                                    **Objective:** Demonstrate foundational competence in HTML5 structure and effective, semantic use of CSS for responsive design.
+                                </p>
+                                <ul class="mb-0 mt-2 small text-dark-custom">
+                                    <li>**Deliverable:** A multi-page site utilizing Flexbox/Grid for layout and media queries for screen adaptation.</li>
+                                    <li>**Key Skill:** Mastery of cascading styles and separation of concerns (HTML for content, CSS for presentation).</li>
+                                </ul>
+                                <span class="badge bg-secondary mt-2">Core: HTML5, CSS3, Responsiveness</span>
+                            </div>
+
+                            <div class="list-group-item list-group-item-action py-4 px-4 card-hover">
+                                <div class="d-flex w-100 justify-content-between">
+                                    <h5 class="mb-1 fw-bold text-primary-custom">
+                                        <i class="fas fa-terminal me-2"></i> Project 2: Command-Line Logic Application (Python)
+                                    </h5>
+                                    <small class="text-muted fw-bold">Q2 2025</small>
+                                </div>
+                                <p class="mb-1 text-secondary-custom small">
+                                    **Objective:** Apply core programming logic including conditional statements, error handling, and function modularity.
+                                </p>
+                                <ul class="mb-0 mt-2 small text-dark-custom">
+                                    <li>**Deliverable:** A robust calculator accepting user input and managing basic arithmetic operations.</li>
+                                    <li>**Key Skill:** Implementing robust input validation (`try-except`) and demonstrating procedural programming logic.</li>
+                                </ul>
+                                <span class="badge bg-secondary mt-2">Core: Python, Conditionals, Functions</span>
+                            </div>
+                            
+                            <div class="list-group-item list-group-item-action py-4 px-4 card-hover">
+                                <div class="d-flex w-100 justify-content-between">
+                                    <h5 class="mb-1 fw-bold text-primary-custom">
+                                        <i class="fas fa-chart-bar me-2"></i> Project 3: Introductory Data Set Processing
+                                    </h5>
+                                    <small class="text-muted fw-bold">Q2 2025</small>
+                                </div>
+                                <p class="mb-1 text-secondary-custom small">
+                                    **Objective:** Practice working with basic data structures (lists/dictionaries) to perform simple aggregation and reporting.
+                                </p>
+                                <ul class="mb-0 mt-2 small text-dark-custom">
+                                    <li>**Deliverable:** A Python script that reads simulated student grades and calculates the mean and median scores.</li>
+                                    <li>**Key Skill:** Manipulation of lists and implementation of basic statistical functions without external libraries.</li>
+                                </ul>
+                                <span class="badge bg-secondary mt-2">Core: Data Structures, Logic, Basic Reporting</span>
+                            </div>
+                        </div>
+                        
+                        <div class="text-center mt-5">
+                            <p class="text-secondary-custom fst-italic">This log is maintained to track continuous skill application and academic growth.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr>
+
+        <section id="learning" class="section-padding" aria-labelledby="learning-heading">
+            <div class="container">
+                <h2 id="learning-heading" class="text-center mb-5 fw-bold text-dark-custom"><i class="fas fa-rocket text-primary-custom me-2"></i> Future Learning Roadmap</h2>
+                
+                <div class="row justify-content-center">
+                    <div class="col-lg-10">
+                        <div class="card border-0 shadow-lg rounded-4 p-4">
+                            <h3 class="card-title text-center text-dark-custom mb-4 fw-bold">Next 12 Months: Stepping Up to Proficient</h3>
+                            
+                            <ul class="list-group list-group-flush roadmap-list">
+                                <li class="list-group-item bg-white text-dark-custom d-flex align-items-start">
+                                    <i class="roadmap-item-icon fas fa-angle-double-right"></i>
+                                    <div>
+                                        <span class="fw-bold">Milestone 1: Dynamic Web Development</span> 
+                                        <p class="small text-secondary-custom mb-0">Mastering **JavaScript** fundamentals, including DOM manipulation and asynchronous operations.</p>
+                                    </div>
+                                </li>
+                                <li class="list-group-item bg-white text-dark-custom d-flex align-items-start">
+                                    <i class="roadmap-item-icon fas fa-angle-double-right"></i>
+                                    <div>
+                                        <span class="fw-bold">Milestone 2: Structured Programming</span> 
+                                        <p class="small text-secondary-custom mb-0">Deep dive into **Object-Oriented Programming (OOP)** concepts, applying principles in Python to build modular programs.</p>
+                                    </div>
+                                </li>
+                                <li class="list-group-item bg-white text-dark-custom d-flex align-items-start">
+                                    <i class="roadmap-item-icon fas fa-angle-double-right"></i>
+                                    <div>
+                                        <span class="fw-bold">Milestone 3: Professional Workflow</span> 
+                                        <p class="small text-secondary-custom mb-0">Fluent use of **Git & GitHub** for version control, collaborative development, and project management.</p>
+                                    </div>
+                                </li>
+                            </ul>
+                            
+                            <div class="text-center mt-4">
+                                <p class="small text-secondary-custom mb-0"><i class="fas fa-trophy text-primary-custom me-1"></i> **Goal:** Transition from "Basic User" to "Proficient Developer" within 12 months.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr>
+
+        <section id="contact" class="section-padding bg-light" aria-labelledby="contact-heading">
+            <div class="container">
+                <h2 id="contact-heading" class="text-center mb-5 fw-bold text-dark-custom"><i class="fas fa-paper-plane text-primary-custom me-2"></i> Get In Touch</h2>
+                
+                <div class="row g-4">
+                    
+                    <div class="col-lg-5">
+                        <div class="contact-info-block shadow-lg">
+                            <h3 class="fw-bold mb-4 text-light">Connect for Collaboration</h3>
+                            <p class="text-light-50">
+                                I am actively looking for basic projects, mentorship opportunities, and academic collaboration to build upon my foundational skills.
+                            </p>
+                            
+                            <ul class="list-unstyled mt-5">
+                                <li class="d-flex align-items-start mb-4">
+                                    <i class="fas fa-envelope contact-icon me-3 mt-1"></i>
+                                    <div>
+                                        <p class="mb-0 fw-bold">Email Address:</p>
+                                        <a href="mailto:layne.c.magarro@student.edu" class="text-light text-decoration-none">layne.c.magarro@student.edu</a>
+                                    </div>
+                                </li>
+                                <li class="d-flex align-items-start mb-4">
+                                    <i class="fas fa-map-marker-alt contact-icon me-3 mt-1"></i>
+                                    <div>
+                                        <p class="mb-0 fw-bold">Location:</p>
+                                        <p class="mb-0 text-light">Quezon City, Metro Manila, Philippines</p>
+                                    </div>
+                                </li>
+                                <li class="d-flex align-items-start">
+                                    <i class="fas fa-link contact-icon me-3 mt-1"></i>
+                                    <div>
+                                        <p class="mb-0 fw-bold">Online Profile:</p>
+                                        <a href="#" class="text-light text-decoration-none">github.com/LayneChester</a>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-7">
+                        <div class="card p-4 shadow-lg h-100">
+                            <h3 class="fw-bold text-dark-custom mb-4">Send a Direct Message</h3>
+                            <form>
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label for="nameInput" class="form-label small fw-bold text-dark-custom">Your Name</label>
+                                        <input type="text" class="form-control" id="nameInput" placeholder="Layne Magarro" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="emailInput" class="form-label small fw-bold text-dark-custom">Your Email</label>
+                                        <input type="email" class="form-control" id="emailInput" placeholder="example@domain.com" required>
+                                    </div>
+                                    <div class="col-12">
+                                        <label for="subjectInput" class="form-label small fw-bold text-dark-custom">Subject</label>
+                                        <input type="text" class="form-control" id="subjectInput" placeholder="Inquiry about collaboration" required>
+                                    </div>
+                                    <div class="col-12">
+                                        <label for="messageTextarea" class="form-label small fw-bold text-dark-custom">Message</label>
+                                        <textarea class="form-control" id="messageTextarea" rows="6" placeholder="I have a learning opportunity I'd like to discuss..." required></textarea>
+                                    </div>
+                                    <div class="col-12 text-center mt-4">
+                                        <button type="submit" class="btn btn-primary rounded-pill shadow-lg px-5 fw-bold">
+                                            Send Message <i class="fas fa-paper-plane ms-2"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer class="bg-dark-custom text-center py-4 border-top">
+        <div class="container">
+            <p class="mb-0 small text-light">© 2025 Layne C. Magarro Portfolio | Built with <i class="fab fa-bootstrap text-primary-custom mx-1"></i> Bootstrap 5</p>
+            <div class="mt-2">
+                <a href="#" class="text-primary-custom mx-2" aria-label="Layne Chester Magarro's LinkedIn Profile"><i class="fab fa-linkedin fa-lg"></i></a>
+                <a href="#" class="text-primary-custom mx-2" aria-label="Layne Chester Magarro's GitHub Profile"><i class="fab fa-github fa-lg"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+</body>
+</html>
